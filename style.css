@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.mindmap-container {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 90%;
+    position: relative;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #4a90e2;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.verb-tense-node {
+    background-color: #ff9f43;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 30px;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.verb-tense-node:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.root-node {
+    font-size: 1.8em;
+    padding: 20px 40px;
+    background-color: #8e44ad;
+    animation: pulse 2s infinite;
+}
+
+.branch {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 40px;
+}
+
+.past-branch .verb-tense-node { background-color: #e74c3c; }
+.present-branch .verb-tense-node { background-color: #2ecc71; }
+.future-branch .verb-tense-node { background-color: #3498db; }
+
+.sub-branch {
+    position: relative;
+    text-align: center;
+}
+
+.sub-branch .verb-tense-node {
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+
+.details {
+    margin-top: 15px;
+    background-color: #f8f9fa;
+    border-left: 5px solid #ff9f43;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    transform-origin: top;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.details.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.details p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.highlight {
+    font-weight: 700;
+    color: #d35400;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .branch {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+}
